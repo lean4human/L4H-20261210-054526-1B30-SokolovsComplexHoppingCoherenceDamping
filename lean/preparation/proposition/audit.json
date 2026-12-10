@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Either complement interval may be empty. An empty B makes the two traces equal because its sole occupation is zero.",
+      "clause": "adjacent-blocks",
+      "conclusion": "The quantifier ranges over the adjacent tripartitions used in Eq. (7), with the complement included in the full chain.",
+      "definitions": "The concatenation orders the modes as left complement, A, B, D and right complement.",
+      "dependencies": "Fin.cast and the nested Fin.append define the occupation ordering used by both traces and by the Jordan–Wigner signs.",
+      "hypotheses": "The partition size equality gives an index-preserving cast from the full chain to those five intervals.",
+      "nonvacuity": "The fixed four-mode instance uses lengths zero, one, one, one and one, so each of A, B and D contains one mode.",
+      "quantifiers": "The target quantifies over each natural mode count and every adjacent partition with five natural lengths adding to that count.",
+      "scope_and_credit": "Section 3 specifies adjacent blocks of arbitrary widths for the identity and Theorem 1. Natural lengths make zero-width boundary cases explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N equal to zero the hopping sum is empty and the D-parity premise is impossible for every partition.",
+      "clause": "hermitian-quadratic-hamiltonian",
+      "conclusion": "The ground-state test uses the associated many-body Hamiltonian on the full finite Fock space of this h.",
+      "definitions": "The annihilator removes one occupied mode and uses the sign given by the occupied prefix. The Hamiltonian sums h j k times the adjoint of c j composed with c k.",
+      "dependencies": "The Hamiltonian depends on the ordered occupation Fock basis, the Jordan–Wigner prefix count, and the conjugate transpose.",
+      "hypotheses": "Hermiticity is the explicit premise on h. The quadratic terms preserve particle number, and diagonal terms are allowed.",
+      "nonvacuity": "The fixed four-mode example supplies a Hermitian h with complex entries and a full-Fock ground state.",
+      "quantifiers": "For every finite N the target takes every complex square matrix h on Fin N whose conjugate transpose equals h.",
+      "scope_and_credit": "The paper asks about complex hopping in Section 7. The archive and the pinned claim give the precise number-conserving quadratic reading recorded here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predicate includes degenerate ground spaces and imposes no fixed particle filling or uniqueness condition.",
+      "clause": "full-fock-ground-state",
+      "conclusion": "The target applies the entrywise comparison to every normalized minimizer for the given h and every allowed partition and pair.",
+      "definitions": "Normalization is the star dot product with self equal to one. Energy is the real part of the form with H acting on the vector.",
+      "dependencies": "The predicate uses the finite complex Fock space, its inner product and the Hamiltonian built from h.",
+      "hypotheses": "The Hermitian hopping matrix gives a Hermitian many-body Hamiltonian. The variational premise is imposed directly on psi.",
+      "nonvacuity": "The upstream state used in the refutation is a normalized two-particle Slater state with a proof of full-Fock variational minimality.",
+      "quantifiers": "The main implication ranges over all psi satisfying the ground-state predicate, and that predicate compares against every normalized phi.",
+      "scope_and_credit": "Theorem 1's proof uses a nonnegative choice of ground-state vector under its real non-positive hypothesis. The frozen complex extension follows the full-Fock quantifier in the pinned claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each empty complement interval contributes a singleton configuration. When all of E is empty the global density matrix is retained.",
+      "clause": "complement-reduction",
+      "conclusion": "The resulting entry is the restriction of the ABD reduced density matrix needed for the two B traces.",
+      "definitions": "The entry is the sum of psi at the row configuration times conjugate psi at the column configuration with the same l and r.",
+      "dependencies": "The complement trace depends on the five-block basis concatenation and complex conjugation in the rank-one density matrix.",
+      "hypotheses": "The ground-state vector supplies the pure global density matrix, and the complement basis is finite.",
+      "nonvacuity": "The archived witness has one right-complement mode and an empty left complement, giving a nontrivial E trace.",
+      "quantifiers": "For each adjacent partition and each x and y on A and D, Lean evaluates the iterated sums over both complement configurations at a given common b.",
+      "scope_and_credit": "Theorem 1's proof on page 3 explicitly sums over the complement configuration e. Lean represents it with its left and right parts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique configuration on an empty B has occupation zero and weight one, forcing equality of the two entries.",
+      "clause": "spin-and-parity-twisted-traces",
+      "conclusion": "The two complex sums give the exact entries on the right and left of the magnitude comparison, respectively.",
+      "definitions": "The ordinary sum uses the reduced entries directly. The twisted sum weights each entry by negative one to the occupied-mode count in B.",
+      "dependencies": "The sums depend on reducedEntry and on the finite count of occupied bits in B rather than a parity expectation over the whole system.",
+      "hypotheses": "The row and column use the same B configuration, which is the diagonal restriction in the definition of partial trace.",
+      "nonvacuity": "The fixed witness has one B mode with two possible occupations and distinct ordinary and twisted trace magnitudes.",
+      "quantifiers": "Both traces sum over all B occupation configurations for each fixed pair x and y in the A and D basis.",
+      "scope_and_credit": "The spin trace is on page 2. Page 3 and Proposition 1 Eqs. (4)–(6) identify the twisted trace used for D-parity-changing entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When D is empty all D counts are zero and the premise cannot hold. A diagonal pair also has equal D parities.",
+      "clause": "d-parity-changing-pairs",
+      "conclusion": "The inequality is required precisely for pairs meeting this premise, which is the sector using the twisted trace in Eq. (5).",
+      "definitions": "The second component of each pair is its D occupation vector, and its occupation count modulo two is its D parity.",
+      "dependencies": "The occupation function sums all occupied bits on the specified component, and modulo two matches the sign grading in Eq. (4).",
+      "hypotheses": "The premise requires different residues modulo two for the two D counts. It imposes no independent parity premise on A.",
+      "nonvacuity": "The archived witness uses x equal to (0,1) and y equal to (1,0) on single-mode A and D, so D parity differs.",
+      "quantifiers": "For each partition the statement ranges over every ordered pair of configurations in the product of the A and D occupation bases.",
+      "scope_and_credit": "Proposition 1 treats both parity sectors. Theorem 1 and the complex-hopping question use the D-parity-changing sector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted by the weak inequality and occurs when B is empty. The bound also handles vanishing entries through the ordinary complex norm.",
+      "clause": "universal-damping-comparison",
+      "conclusion": "The target compares twisted magnitude less than or equal to spin magnitude. The pinned theorem proves the negation of that universal claim.",
+      "definitions": "The two real-valued complex norms are magnitudes of the corresponding A and D matrix entries derived from the same psi.",
+      "dependencies": "The entries depend on the same ordered blocks, complement trace, B-occupation sign and normalized ground-state Hamiltonian.",
+      "hypotheses": "The premises are Hermiticity, the ground-state predicate and the D-parity change, together with adjacency built into the partition type.",
+      "nonvacuity": "The four-mode witness meets the premises and gives twisted magnitude 12/25 and spin magnitude 84/625, violating the requested order.",
+      "quantifiers": "The target is universal over N, Hermitian h, full-Fock ground state psi, adjacent partition and each D-parity-changing pair.",
+      "scope_and_credit": "Sokolovs posed the complex-hopping extension in arXiv:2603.14154v2. TrureTuring supplies the separate pinned quadratic refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d5a503ba86a74e83b581f0b26e7744cf18b2133f7ee3ee193717910efc9cc7d",
+  "repository": "lean4human/L4H-20261210-054526-1B30-SokolovsComplexHoppingCoherenceDamping",
+  "reviewer_operation": "site-review-qvUlTEiix4haUOAAl40plQJxYwg7lzhJY06y01iSW58",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 7, page 9 identifies the complex-hopping extension by reference to Theorem 1. The frozen statement reproduces the ordinary and parity-twisted traces of Section 3, the D-parity-changing test of Proposition 1, and the weak inequality of Eq. (7). The clauses account for the ordered adjacent partition, Hermitian quadratic Hamiltonian, full-Fock variational ground state, complement reduction, both B traces, the selected configurations and the universal comparison. The finite quadratic reading is recorded in the source archive and issue #19153. The frustrated-lattice branch is a separate question. The pinned TrureTuring result gives a counterexample to the registered comparison.",
+  "source_digest": "1bef4e755545de2120c4c671230f1a643e898dc975285c50b0028aa279736d8e",
+  "target_id": "proposition"
+}

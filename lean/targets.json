@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-054526-1B30-SokolovsComplexHoppingCoherenceDamping",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho_{ABD}=\\operatorname{Tr}_E(|\\psi\\rangle\\langle\\psi|)$ for adjacent blocks $A,B,D$ in that order and their complement $E$. Define the ordinary spin partial trace $\\rho^{\\mathrm{spin}}_{AD}=\\operatorname{Tr}_B(\\rho_{ABD})$ and the parity-twisted partial trace $\\rho^{\\mathrm{tw}}_{AD}=\\operatorname{Tr}_B[(-1)^{N_B}\\rho_{ABD}]$, where $N_B$ counts the occupied modes in $B$. For occupation configurations $x=(x_A,x_D)$ and $y=(y_A,y_D)$ on $A\\cup D$, suppose $x_D$ and $y_D$ have different occupation parities. Does\n$$\\left|(\\rho^{\\mathrm{tw}}_{AD})_{xy}\\right|\\le \\left|(\\rho^{\\mathrm{spin}}_{AD})_{xy}\\right|$$\nhold for every such pair, every such partition and every ground state of the quadratic Hamiltonian below when the hopping coefficients may be complex?",
+          "title": "Sokolovs’s coherence damping question for complex hopping",
+          "value": "The inequality would bound the magnitude of each D-parity-changing entry of the fermionic reduced state by the corresponding spin entry. Complex hopping tests how far the entrywise control used in the paper extends."
+        },
+        "zh": {
+          "statement": "设 $A,B,D$ 是依次相邻的三个区块，$E$ 是其并集的补集，令 $\\rho_{ABD}=\\operatorname{Tr}_E(|\\psi\\rangle\\langle\\psi|)$。定义普通自旋偏迹 $\\rho^{\\mathrm{spin}}_{AD}=\\operatorname{Tr}_B(\\rho_{ABD})$ 和奇偶扭曲偏迹 $\\rho^{\\mathrm{tw}}_{AD}=\\operatorname{Tr}_B[(-1)^{N_B}\\rho_{ABD}]$，其中 $N_B$ 是 $B$ 中的占据数算符。取 $A\\cup D$ 上的两个占据构型 $x=(x_A,x_D)$ 与 $y=(y_A,y_D)$，并设 $x_D$ 与 $y_D$ 的占据数奇偶性不同。当下述二次哈密顿量允许复数跃迁系数时，对每个这样的构型对、每种这样的分块及每个基态，是否都有\n$$\\left|(\\rho^{\\mathrm{tw}}_{AD})_{xy}\\right|\\le \\left|(\\rho^{\\mathrm{spin}}_{AD})_{xy}\\right|\\,?$$",
+          "title": "Sokolovs 的复数跃迁相干性阻尼问题",
+          "value": "若不等式成立，它将用对应的自旋矩阵元控制费米约化态中每个改变 D 奇偶性的矩阵元的模。复数跃迁情形检验了论文中逐矩阵元估计的适用范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Sokolovs"
+        ],
+        "locator": "§7, p. 9, “Open problems”, the complex-hopping part of the sentence beginning “Theorem 1 settles the coherence damping inequality”. See §3, pp. 2–4, Proposition 1 and Theorem 1, Eq. (7), for the traces and the inequality.",
+        "path": "README.md",
+        "prior_credit": "A. Sokolovs poses the complex-hopping question in §7. The pinned TrureTuring declaration ComplexHoppingCoherenceDampingRefutation.result refutes the quadratic extension using a four-mode ground state and a matrix entry that changes D parity.",
+        "revision": "d86c51d407a087606ca92439a0a370e937cbedc6",
+        "sha256": "1bef4e755545de2120c4c671230f1a643e898dc975285c50b0028aa279736d8e"
+      },
+      "state": "preparing",
+      "target_digest": "1be2f558004912383bec20668b295dd7af38b6cba599836e70a0175aeb70db04"
+    }
+  }
 }

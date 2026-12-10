@@ -24,6 +24,30 @@
           "value": "若不等式成立，它将用对应的自旋矩阵元控制费米约化态中每个改变 D 奇偶性的矩阵元的模。复数跃迁情形检验了论文中逐矩阵元估计的适用范围。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty D makes the parity premise impossible, and an empty B makes the two traces equal. Empty complement parts contribute singleton configurations. Page 4 also gives equality for a pure fixed-particle-number state on ABD.",
+        "correspondence": {
+          "conclusion": "Equation (7) compares the magnitude of a twisted matrix entry to the magnitude of the corresponding spin entry with a weak less-than-or-equal sign. The frozen claim has that direction and the pinned result denies its universal validity.",
+          "correspondence": "Lean implements the full complement trace by summing over left and right basis configurations. It then sums over the common B configuration with or without the occupation sign. Modulo two on the D component selects the entries in Eq. (5).",
+          "definitions": "Section 3 defines the ordinary B trace and the B-parity-twisted trace. The frozen model uses an ordered occupation Fock space, Jordan–Wigner annihilators and the rank-one state reduced over E.",
+          "hypotheses": "The finite number-conserving quadratic Hamiltonian has Hermitian complex hopping. Its state is a full-Fock normalized energy minimizer. The comparison ranges over adjacent A, B and D and entries that change D occupation parity.",
+          "reviewer": "site-review-qvUlTEiix4haUOAAl40plQJxYwg7lzhJY06y01iSW58",
+          "scope": "The manuscript records the finite number-conserving quadratic reading of the complex-hopping branch from TrureTuring issue #19153. Sokolovs's separate frustrated-lattice branch and other questions in the paper have their own coordinates.",
+          "source_statement": "Section 7, page 9 asks whether the ground-state coherence damping inequality extends to complex hopping or to frustrated lattices. The registered question concerns the complex-hopping branch and Eq. (7)."
+        },
+        "dependencies": "The formulation uses the occupation basis, Jordan–Wigner signs, finite partial trace sums and the complex norm from Mathlib. Proposition 1 explains the physical interpretation of the parity selection, and the separate upstream declaration supplies the disproof.",
+        "domains": "Mode counts and all block lengths are natural numbers. Configurations assign each ordered mode one of two occupation values, and the hopping matrix, amplitudes and trace entries are complex.",
+        "evidence": {
+          "audit_sha256": "faf98e9d8e8dd0589a528965138e3d5c8ab680c3b0bcc5f725cac58e99032f11",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d5a503ba86a74e83b581f0b26e7744cf18b2133f7ee3ee193717910efc9cc7d"
+        },
+        "nonvacuity": "The pinned four-mode example has one mode each in A, B, D and the right complement. The odd/even D entries are compared at a full-Fock ground state and the two magnitudes differ.",
+        "preparer": "site-publication-d86c51d407a087606ca92439a0a370e937cbedc6",
+        "reviewer": "site-review-qvUlTEiix4haUOAAl40plQJxYwg7lzhJY06y01iSW58",
+        "source_sha256": "1bef4e755545de2120c4c671230f1a643e898dc975285c50b0028aa279736d8e",
+        "target_digest": "1be2f558004912383bec20668b295dd7af38b6cba599836e70a0175aeb70db04"
+      },
       "source": {
         "authors": [
           "A. Sokolovs"
@@ -34,7 +58,7 @@
         "revision": "d86c51d407a087606ca92439a0a370e937cbedc6",
         "sha256": "1bef4e755545de2120c4c671230f1a643e898dc975285c50b0028aa279736d8e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1be2f558004912383bec20668b295dd7af38b6cba599836e70a0175aeb70db04"
     }
   }

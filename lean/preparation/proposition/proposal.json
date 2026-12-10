@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The lengths of the three adjacent blocks and the portions of $E$ to their left and right are nonnegative integers whose sum is $N$.",
+      "id": "adjacent-blocks",
+      "lean_fragment": "structure SokolovsDamping.AdjacentPartition (N : ℕ) where\n  left : ℕ\n  a : ℕ\n  b : ℕ\n  d : ℕ\n  right : ℕ\n  size : N = left + (a + (b + (d + right)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each mode count $N$, let $h\\in\\mathbb C^{N\\times N}$ be Hermitian and set $H=\\sum_{j,k} h_{jk}c_j^\\dagger c_k$, with $c_j$ the Jordan–Wigner annihilation operators in the occupation basis.",
+      "id": "hermitian-quadratic-hamiltonian",
+      "lean_fragment": "noncomputable def SokolovsDamping.hamiltonian {N : ℕ}\n    (h : Matrix (Fin N) (Fin N) ℂ) : Operator N :=\n  ∑ j, ∑ k, h j k • ((annihilator j)ᴴ * annihilator k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vector $\\psi$ is a unit vector minimizing the energy expectation of $H$ over all unit vectors in the full Fock space.",
+      "id": "full-fock-ground-state",
+      "lean_fragment": "def SokolovsDamping.normalized {N : ℕ} (ψ : Fock N → ℂ) : Prop :=\n  star ψ ⬝ᵥ ψ = 1\n\nnoncomputable def SokolovsDamping.energy {N : ℕ} (H : Operator N)\n    (ψ : Fock N → ℂ) : ℝ :=\n  (star ψ ⬝ᵥ (H *ᵥ ψ)).re\n\ndef SokolovsDamping.IsGroundState {N : ℕ} (H : Operator N) (ψ : Fock N → ℂ) : Prop :=\n  normalized ψ ∧ ∀ φ, normalized φ → energy H ψ ≤ energy H φ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho_{ABD}=\\operatorname{Tr}_E(|\\psi\\rangle\\langle\\psi|)$ for adjacent blocks $A,B,D$ in that order and their complement $E$.",
+      "id": "complement-reduction",
+      "lean_fragment": "noncomputable def SokolovsDamping.reducedEntry {N : ℕ} (p : AdjacentPartition N)\n    (ψ : Fock N → ℂ) (x y : Fock p.a × Fock p.d) (b : Fock p.b) : ℂ :=\n  ∑ l : Fock p.left, ∑ r : Fock p.right,\n    ψ (concatenate p l x.1 b x.2 r) * star (ψ (concatenate p l y.1 b y.2 r))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the ordinary spin partial trace $\\rho^{\\mathrm{spin}}_{AD}=\\operatorname{Tr}_B(\\rho_{ABD})$ and the parity-twisted partial trace $\\rho^{\\mathrm{tw}}_{AD}=\\operatorname{Tr}_B[(-1)^{N_B}\\rho_{ABD}]$, where $N_B$ counts the occupied modes in $B$.",
+      "id": "spin-and-parity-twisted-traces",
+      "lean_fragment": "noncomputable def SokolovsDamping.spinTrace {N : ℕ} (p : AdjacentPartition N)\n    (ψ : Fock N → ℂ) (x y : Fock p.a × Fock p.d) : ℂ :=\n  ∑ b : Fock p.b, reducedEntry p ψ x y b\n\nnoncomputable def SokolovsDamping.twistedTrace {N : ℕ} (p : AdjacentPartition N)\n    (ψ : Fock N → ℂ) (x y : Fock p.a × Fock p.d) : ℂ :=\n  ∑ b : Fock p.b, (-1 : ℂ) ^ occupation b * reducedEntry p ψ x y b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For occupation configurations $x=(x_A,x_D)$ and $y=(y_A,y_D)$ on $A\\cup D$, suppose $x_D$ and $y_D$ have different occupation parities.",
+      "id": "d-parity-changing-pairs",
+      "lean_fragment": "(x y : Fock p.a × Fock p.d),\n      occupation x.2 % 2 ≠ occupation y.2 % 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does\n$$\\left|(\\rho^{\\mathrm{tw}}_{AD})_{xy}\\right|\\le \\left|(\\rho^{\\mathrm{spin}}_{AD})_{xy}\\right|$$\nhold for every such pair, every such partition and every ground state of the quadratic Hamiltonian below when the hopping coefficients may be complex?",
+      "id": "universal-damping-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (h : Matrix (Fin N) (Fin N) ℂ), h.IsHermitian →\n    ∀ ψ, IsGroundState (hamiltonian h) ψ → ∀ (p : AdjacentPartition N)\n      (x y : Fock p.a × Fock p.d),\n      occupation x.2 % 2 ≠ occupation y.2 % 2 →\n      ‖twistedTrace p ψ x y‖ ≤ ‖spinTrace p ψ x y‖",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d86c51d407a087606ca92439a0a370e937cbedc6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target makes the finite quadratic extension precise, with the full-Fock ground-state condition and both traces in the ordered occupation basis. The fixed upstream result supplies a four-mode disproof for this target.",
+      "credit": "A. Sokolovs poses the complex-hopping question in Section 7 of arXiv:2603.14154v2. The pinned TrureTuring declaration ComplexHoppingCoherenceDampingRefutation.result gives the quadratic disproof.",
+      "motivation": "Proposition 1 identifies D-parity-changing fermionic entries with the parity-twisted trace. Extending Eq. (7) to complex hopping would control those individual entries by their spin counterparts.",
+      "statement": "Let $\\rho_{ABD}=\\operatorname{Tr}_E(|\\psi\\rangle\\langle\\psi|)$ for adjacent blocks $A,B,D$ in that order and their complement $E$. Define the ordinary spin partial trace $\\rho^{\\mathrm{spin}}_{AD}=\\operatorname{Tr}_B(\\rho_{ABD})$ and the parity-twisted partial trace $\\rho^{\\mathrm{tw}}_{AD}=\\operatorname{Tr}_B[(-1)^{N_B}\\rho_{ABD}]$, where $N_B$ counts the occupied modes in $B$. For occupation configurations $x=(x_A,x_D)$ and $y=(y_A,y_D)$ on $A\\cup D$, suppose $x_D$ and $y_D$ have different occupation parities. Does\n$$\\left|(\\rho^{\\mathrm{tw}}_{AD})_{xy}\\right|\\le \\left|(\\rho^{\\mathrm{spin}}_{AD})_{xy}\\right|$$\nhold for every such pair, every such partition and every ground state of the quadratic Hamiltonian below when the hopping coefficients may be complex?",
+      "title": "Sokolovs’s coherence damping question for complex hopping"
+    },
+    "zh": {
+      "contribution": "冻结命题明确给出有限粒子数守恒二次模型，采用整个 Fock 空间的归一化能量极小条件，并在有序占据基中定义两种偏迹。固定上游声明提供了四模式反例。",
+      "credit": "A. Sokolovs 在 arXiv:2603.14154v2 第 7 节提出复数跃迁子问。TrureTuring 的固定声明 ComplexHoppingCoherenceDampingRefutation.result 否证这里登记的二次模型命题。",
+      "motivation": "命题 1 将改变 D 占据数奇偶性的费米约化态矩阵元对应到奇偶扭曲偏迹。若式 (7) 可推广到复数跃迁，对应的自旋矩阵元便可逐项控制这些矩阵元的模。",
+      "statement": "设 $A,B,D$ 是依次相邻的三个区块，$E$ 是其并集的补集，令 $\\rho_{ABD}=\\operatorname{Tr}_E(|\\psi\\rangle\\langle\\psi|)$。定义普通自旋偏迹 $\\rho^{\\mathrm{spin}}_{AD}=\\operatorname{Tr}_B(\\rho_{ABD})$ 和奇偶扭曲偏迹 $\\rho^{\\mathrm{tw}}_{AD}=\\operatorname{Tr}_B[(-1)^{N_B}\\rho_{ABD}]$，其中 $N_B$ 是 $B$ 中的占据数算符。取 $A\\cup D$ 上的两个占据构型 $x=(x_A,x_D)$ 与 $y=(y_A,y_D)$，并设 $x_D$ 与 $y_D$ 的占据数奇偶性不同。当下述二次哈密顿量允许复数跃迁系数时，对每个这样的构型对、每种这样的分块及每个基态，是否都有\n$$\\left|(\\rho^{\\mathrm{tw}}_{AD})_{xy}\\right|\\le \\left|(\\rho^{\\mathrm{spin}}_{AD})_{xy}\\right|\\,?$$",
+      "title": "Sokolovs 的复数跃迁相干性阻尼问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-054526-1B30-SokolovsComplexHoppingCoherenceDamping",
+  "review_scope": {
+    "boundary_cases": "An empty D makes the parity premise impossible, and an empty B makes the two traces equal. Empty complement parts contribute singleton configurations. Page 4 also gives equality for a pure fixed-particle-number state on ABD.",
+    "correspondence": {
+      "conclusion": "Equation (7) compares the magnitude of a twisted matrix entry to the magnitude of the corresponding spin entry with a weak less-than-or-equal sign. The frozen claim has that direction and the pinned result denies its universal validity.",
+      "correspondence": "Lean implements the full complement trace by summing over left and right basis configurations. It then sums over the common B configuration with or without the occupation sign. Modulo two on the D component selects the entries in Eq. (5).",
+      "definitions": "Section 3 defines the ordinary B trace and the B-parity-twisted trace. The frozen model uses an ordered occupation Fock space, Jordan–Wigner annihilators and the rank-one state reduced over E.",
+      "hypotheses": "The finite number-conserving quadratic Hamiltonian has Hermitian complex hopping. Its state is a full-Fock normalized energy minimizer. The comparison ranges over adjacent A, B and D and entries that change D occupation parity.",
+      "reviewer": "site-review-qvUlTEiix4haUOAAl40plQJxYwg7lzhJY06y01iSW58",
+      "scope": "The manuscript records the finite number-conserving quadratic reading of the complex-hopping branch from TrureTuring issue #19153. Sokolovs's separate frustrated-lattice branch and other questions in the paper have their own coordinates.",
+      "source_statement": "Section 7, page 9 asks whether the ground-state coherence damping inequality extends to complex hopping or to frustrated lattices. The registered question concerns the complex-hopping branch and Eq. (7)."
+    },
+    "dependencies": "The formulation uses the occupation basis, Jordan–Wigner signs, finite partial trace sums and the complex norm from Mathlib. Proposition 1 explains the physical interpretation of the parity selection, and the separate upstream declaration supplies the disproof.",
+    "domains": "Mode counts and all block lengths are natural numbers. Configurations assign each ordered mode one of two occupation values, and the hopping matrix, amplitudes and trace entries are complex.",
+    "nonvacuity": "The pinned four-mode example has one mode each in A, B, D and the right complement. The odd/even D entries are compared at a full-Fock ground state and the two magnitudes differ.",
+    "preparer": "site-publication-d86c51d407a087606ca92439a0a370e937cbedc6",
+    "reviewer": "site-review-qvUlTEiix4haUOAAl40plQJxYwg7lzhJY06y01iSW58",
+    "source_sha256": "1bef4e755545de2120c4c671230f1a643e898dc975285c50b0028aa279736d8e",
+    "target_digest": "1be2f558004912383bec20668b295dd7af38b6cba599836e70a0175aeb70db04"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Sokolovs"
+    ],
+    "locator": "§7, p. 9, “Open problems”, the complex-hopping part of the sentence beginning “Theorem 1 settles the coherence damping inequality”. See §3, pp. 2–4, Proposition 1 and Theorem 1, Eq. (7), for the traces and the inequality.",
+    "path": "README.md",
+    "prior_credit": "A. Sokolovs poses the complex-hopping question in §7. The pinned TrureTuring declaration ComplexHoppingCoherenceDampingRefutation.result refutes the quadratic extension using a four-mode ground state and a matrix entry that changes D parity.",
+    "revision": "d86c51d407a087606ca92439a0a370e937cbedc6",
+    "sha256": "1bef4e755545de2120c4c671230f1a643e898dc975285c50b0028aa279736d8e"
+  },
+  "source_digest": "1bef4e755545de2120c4c671230f1a643e898dc975285c50b0028aa279736d8e",
+  "sources": {
+    "README.md": {
+      "sha256": "1bef4e755545de2120c4c671230f1a643e898dc975285c50b0028aa279736d8e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\nabbrev SokolovsDamping.Fock (N : ℕ) := Fin N → Fin 2\n\nabbrev SokolovsDamping.Operator (N : ℕ) :=\n  Matrix (SokolovsDamping.Fock N) (SokolovsDamping.Fock N) ℂ\n\nopen SokolovsDamping\n\ndef SokolovsDamping.prefixCount {N : ℕ} (t : Fin N → Bool) (j : Fin N) : ℕ :=\n  (Finset.univ.filter fun i : Fin N => i < j ∧ t i = true).card\n\n/-- A Jordan–Wigner annihilation matrix in the ordered occupation basis. -/\nnoncomputable def SokolovsDamping.annihilator {N : ℕ} (j : Fin N) : Operator N :=\n  fun s t =>\n    let occupied : Fin N → Bool := fun i => finTwoEquiv (t i)\n    if occupied j = true ∧\n        (fun i => finTwoEquiv (s i)) = Function.update occupied j false\n    then (-1 : ℂ) ^ prefixCount occupied j else 0\n\nnoncomputable def SokolovsDamping.hamiltonian {N : ℕ}\n    (h : Matrix (Fin N) (Fin N) ℂ) : Operator N :=\n  ∑ j, ∑ k, h j k • ((annihilator j)ᴴ * annihilator k)\n\ndef SokolovsDamping.normalized {N : ℕ} (ψ : Fock N → ℂ) : Prop :=\n  star ψ ⬝ᵥ ψ = 1\n\nnoncomputable def SokolovsDamping.energy {N : ℕ} (H : Operator N)\n    (ψ : Fock N → ℂ) : ℝ :=\n  (star ψ ⬝ᵥ (H *ᵥ ψ)).re\n\ndef SokolovsDamping.IsGroundState {N : ℕ} (H : Operator N) (ψ : Fock N → ℂ) : Prop :=\n  normalized ψ ∧ ∀ φ, normalized φ → energy H ψ ≤ energy H φ\n\n/-- The blocks occur in the order left complement, A, B, D, right complement. -/\nstructure SokolovsDamping.AdjacentPartition (N : ℕ) where\n  left : ℕ\n  a : ℕ\n  b : ℕ\n  d : ℕ\n  right : ℕ\n  size : N = left + (a + (b + (d + right)))\n\ndef SokolovsDamping.concatenate {N : ℕ} (p : AdjacentPartition N)\n    (l : Fock p.left) (a : Fock p.a) (b : Fock p.b)\n    (d : Fock p.d) (r : Fock p.right) : Fock N :=\n  fun i => Fin.append l (Fin.append a (Fin.append b (Fin.append d r)))\n    (Fin.cast p.size i)\n\ndef SokolovsDamping.occupation {N : ℕ} (s : Fock N) : ℕ :=\n  ∑ i : Fin N, (finTwoEquiv (s i)).toNat\n\n/-- The entry of the state on ABD at a common B configuration, after tracing out the complement. -/\nnoncomputable def SokolovsDamping.reducedEntry {N : ℕ} (p : AdjacentPartition N)\n    (ψ : Fock N → ℂ) (x y : Fock p.a × Fock p.d) (b : Fock p.b) : ℂ :=\n  ∑ l : Fock p.left, ∑ r : Fock p.right,\n    ψ (concatenate p l x.1 b x.2 r) * star (ψ (concatenate p l y.1 b y.2 r))\n\nnoncomputable def SokolovsDamping.spinTrace {N : ℕ} (p : AdjacentPartition N)\n    (ψ : Fock N → ℂ) (x y : Fock p.a × Fock p.d) : ℂ :=\n  ∑ b : Fock p.b, reducedEntry p ψ x y b\n\nnoncomputable def SokolovsDamping.twistedTrace {N : ℕ} (p : AdjacentPartition N)\n    (ψ : Fock N → ℂ) (x y : Fock p.a × Fock p.d) : ℂ :=\n  ∑ b : Fock p.b, (-1 : ℂ) ^ occupation b * reducedEntry p ψ x y b\n\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (h : Matrix (Fin N) (Fin N) ℂ), h.IsHermitian →\n    ∀ ψ, IsGroundState (hamiltonian h) ψ → ∀ (p : AdjacentPartition N)\n      (x y : Fock p.a × Fock p.d),\n      occupation x.2 % 2 ≠ occupation y.2 % 2 →\n      ‖twistedTrace p ψ x y‖ ≤ ‖spinTrace p ψ x y‖\n",
+    "state": "preparing",
+    "target_digest": "1be2f558004912383bec20668b295dd7af38b6cba599836e70a0175aeb70db04"
+  },
+  "target_id": "proposition"
+}
